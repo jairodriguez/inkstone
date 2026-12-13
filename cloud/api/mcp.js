@@ -7,7 +7,7 @@
 //   TURSO_DATABASE_URL   libsql://<db>-<org>.turso.io
 //   TURSO_AUTH_TOKEN     database token for that one business DB
 //   INKSTONE_AGENT_TOKENS  JSON: {"<token>":{"agent":"muse",
-//     "readPrefix":"/business/teyoapa","writePrefix":"/business/teyoapa"}}
+//     "readPrefix":"/business/<biz>","writePrefix":"/business/<biz>"}}
 import { createClient } from "@libsql/client";
 import { randomUUID, createHash, timingSafeEqual } from "node:crypto";
 
@@ -24,7 +24,7 @@ function agentFor(req) {
   const raw = (process.env.INKSTONE_AGENT_TOKENS || "").trim();
   try { map = JSON.parse(raw || "{}"); } catch {
     // Plain-token fallback: whole env value is one agent token (muse, Teyoapa).
-    map = { [raw]: { agent: "muse", readPrefix: "/business/teyoapa", writePrefix: "/business/teyoapa" } };
+    map = { [raw]: { agent: "muse", readPrefix: "/business/<biz>", writePrefix: "/business/<biz>" } };
   }
   for (const [k, v] of Object.entries(map)) {
     const a = Buffer.from(k), b = Buffer.from(token);

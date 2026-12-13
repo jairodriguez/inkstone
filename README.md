@@ -674,3 +674,17 @@ npm test             # Run tests
 ## License
 
 MIT
+
+## Inkstone Cloud
+
+`cloud/` contains a stateless streamable-HTTP MCP server over Turso/libSQL,
+deployable on Vercel: one database per business, per-agent tokens scoped by
+namespace, always awake for read/write from any entry point (Discord, ChatGPT,
+Muse, Slack, Codex, Claude Code, OpenCode).
+
+Agents: start with [`docs/AGENTS.md`](docs/AGENTS.md) for installation and
+usage rules. System design: [`docs/PRD-inkstone-huckleberry.md`](docs/PRD-inkstone-huckleberry.md).
+
+This repository is public. Never commit secrets, tokens, database
+credentials, or private business/personal data. Secrets live only in
+deployment environment variables.
