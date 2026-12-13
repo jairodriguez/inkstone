@@ -1,5 +1,7 @@
 # Inkstone — Your AI Work Becomes Searchable Knowledge. Automatically.
 
+
+> **Agents:** read [`docs/AGENTS.md`](docs/AGENTS.md) before installing or using Inkstone.
 [![CI](https://github.com/jairodriguez/inkstone/actions/workflows/ci.yml/badge.svg)](https://github.com/jairodriguez/inkstone/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org)
@@ -675,15 +677,26 @@ npm test             # Run tests
 
 MIT
 
-## Inkstone Cloud
+## Inkstone Cloud (2026)
 
-`cloud/` contains a stateless streamable-HTTP MCP server over Turso/libSQL,
-deployable on Vercel: one database per business, per-agent tokens scoped by
-namespace, always awake for read/write from any entry point (Discord, ChatGPT,
-Muse, Slack, Codex, Claude Code, OpenCode).
+Inkstone now also runs as an always-awake cloud service, so teams are not
+blocked when a local machine is off:
 
-Agents: start with [`docs/AGENTS.md`](docs/AGENTS.md) for installation and
-usage rules. System design: [`docs/PRD-inkstone-huckleberry.md`](docs/PRD-inkstone-huckleberry.md).
+- `cloud/` — stateless streamable-HTTP MCP server over Turso/libSQL,
+  deployable on Vercel. One database per business; per-agent tokens scoped
+  by namespace prefix, so businesses never mix.
+- Entry points: Discord/Kimaki, ChatGPT, Muse, Slack, Codex, Claude Code,
+  OpenCode — every platform connects to the same Inkstone MCP per business.
+- Harvest is live: each person's agent writes distilled business entries
+  from their own session, with author/platform attribution. Personal
+  material stays out; nobody shares complete personal chats.
+- Nightly dreaming consolidates entries, detects contradictions, and
+  regenerates a wiki that serves as a cheap bootstrap for AIs.
+- Deterministic layer (cron, webhooks, approval gates, sends) runs without
+  an LLM; roles are versioned SOPs in a private repo per business.
+
+Agents: start with [`docs/AGENTS.md`](docs/AGENTS.md).
+System design: [`docs/PRD-inkstone-huckleberry.md`](docs/PRD-inkstone-huckleberry.md).
 
 This repository is public. Never commit secrets, tokens, database
 credentials, or private business/personal data. Secrets live only in
